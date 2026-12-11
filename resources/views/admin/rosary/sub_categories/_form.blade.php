@@ -42,7 +42,7 @@
     <input type="text" name="subtitle" class="form-control" value="{{ old('subtitle', $subCategory->subtitle ?? '') }}" placeholder="Start your day with gratitude and trust in god">
 </div>
 
-{{-- <div class="row">
+<div class="row">
     <div class="col-md-6 mb-3">
         <label class="form-label">Image</label>
         <input type="file" name="image" class="form-control" accept="image/*" onchange="previewSubImg(this)">
@@ -50,11 +50,11 @@
              style="margin-top:8px;border-radius:6px;{{ empty($subCategory->image_url) ? 'display:none;' : '' }}">
     </div>
 
-    <div class="col-md-6 mb-3">
+    {{-- <div class="col-md-6 mb-3">
         <label class="form-label">Sort Order</label>
         <input type="number" name="sort_order" min="0" class="form-control" value="{{ old('sort_order', $subCategory->sort_order ?? 0) }}">
-    </div>
-</div> --}}
+    </div> --}}
+</div>
 
 <button type="submit" class="btn btn-primary">Save</button>
 <a href="{{ url('admin/rosary-sub-categories') }}" class="btn btn-secondary">Cancel</a>

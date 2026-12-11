@@ -94,7 +94,7 @@ class RosaryPrayerController extends Controller
                 'langCode'     => $lang->lang_code,
                 'name'         => $s->name,
                 'subtitle'     => $s->subtitle ?? '',
-                // 'imageUrl'  => $s->image_url ?? '',
+                'imageUrl'  => $s->image_url ?? '',
             ];
         })->values()->toArray();
 
