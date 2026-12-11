@@ -53,8 +53,7 @@ class RosaryCategoryController extends Controller
             'icon'        => $this->upload($request, 'icon'),
             'sort_order'  => $request->sort_order ?? 0,
         ]);
-
-        return redirect('admin/rosary-categories?language_id=' . $request->language_id)
+        return redirect()->back()
             ->with('success', 'Category added successfully');
     }
 
@@ -103,8 +102,7 @@ class RosaryCategoryController extends Controller
                 ->update(['language_id' => $request->language_id]);
         });
 
-        return redirect('admin/rosary-categories?language_id=' . $request->language_id)
-            ->with('success', 'Category updated successfully');
+       return redirect()->back()->with('success', 'Category updated successfully');
     }
 
     // Delete (its sub categories and prayers are deleted too, because of the cascade)
@@ -114,8 +112,8 @@ class RosaryCategoryController extends Controller
         $langId   = $category->language_id;
         $category->delete();
 
-        return redirect('admin/rosary-categories?language_id=' . $langId)
-            ->with('success', 'Category deleted successfully');
+        return redirect()->back()
+        ->with('success', 'Category deleted successfully');
     }
 
     // Save the icon in public/rosary/icons and return its full URL

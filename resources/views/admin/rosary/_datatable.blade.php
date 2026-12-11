@@ -42,6 +42,7 @@
                 pageLength: 20,
                 lengthMenu: [10, 20, 50, 100],
                 order: [],
+                stateSave: false,
                 columnDefs: [{ orderable: false, targets: 'no-sort' }],
                 language: { search: 'Search:', emptyTable: 'No data found' }
             });

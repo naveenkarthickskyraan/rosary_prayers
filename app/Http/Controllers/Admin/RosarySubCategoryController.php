@@ -76,8 +76,7 @@ class RosarySubCategoryController extends Controller
             'sort_order'  => $request->sort_order ?? 0,
         ]);
 
-        return redirect('admin/rosary-sub-categories?language_id=' . $request->language_id . '&category_id=' . $request->category_id)
-            ->with('success', 'Sub category added successfully');
+        return redirect()->back()->with('success', 'Sub category added successfully');
     }
 
     // Edit form
@@ -133,18 +132,20 @@ class RosarySubCategoryController extends Controller
                 ]);
         });
 
-        return redirect('admin/rosary-sub-categories?language_id=' . $request->language_id . '&category_id=' . $request->category_id)
-            ->with('success', 'Sub category updated successfully');
+       return redirect()->back()->with('success', 'Sub category updated successfully');
     }
 
     // Delete (its prayers are deleted too, because of the cascade foreign key)
     public function destroy($id)
     {
         $subCategory = RosarySubCategory::findOrFail($id);
-        $url = 'admin/rosary-sub-categories?language_id=' . $subCategory->language_id . '&category_id=' . $subCategory->category_id;
+
+        $languageId = $subCategory->language_id;
+
         $subCategory->delete();
 
-        return redirect($url)->with('success', 'Sub category deleted successfully');
+        return redirect()->back()
+    ->with('success', 'Sub category deleted successfully');
     }
 
     // The category must be in the same language
