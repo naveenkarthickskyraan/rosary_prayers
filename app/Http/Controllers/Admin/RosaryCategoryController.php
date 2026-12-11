@@ -41,7 +41,7 @@ class RosaryCategoryController extends Controller
     {
         $request->validate([
             'language_id' => 'required|exists:rosary_languages,id',
-            'name'        => 'required|string|max:20',
+            'name'        => 'required|string|max:25',
             'icon'        => 'nullable|image|max:2048',
             'sort_order'  => 'nullable|integer|min:0',
         ]);
@@ -73,7 +73,7 @@ class RosaryCategoryController extends Controller
 
         $request->validate([
             'language_id' => 'required|exists:rosary_languages,id',
-            'name'        => 'required|string|max:20',
+            'name'        => 'required|string|max:25',
             'icon'        => 'nullable|image|max:2048',
             'sort_order'  => 'nullable|integer|min:0',
         ]);
