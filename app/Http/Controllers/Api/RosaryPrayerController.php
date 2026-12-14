@@ -12,6 +12,7 @@ class RosaryPrayerController extends Controller
     public function languages()
     {
         $resArr = DB::table('rosary_languages')
+            ->where('status', 1)
             ->orderBy('id')
             ->get()
             ->map(function ($l) {
