@@ -191,19 +191,27 @@ class RosaryPrayerController extends Controller
     // }
 
     // lang_code -> language row (id, lang_code). Unknown or empty code falls back to en.
+    // private function getLanguage($code)
+    // {
+    //     $lang = DB::table('rosary_languages')
+    //         ->where('lang_code', $code ?: 'en')
+    //         ->first();
+
+    //     if (!$lang) {
+    //         $lang = DB::table('rosary_languages')->where('lang_code', 'en')->first();
+    //     }
+
+    //     return $lang;
+    // }
     private function getLanguage($code)
     {
+        // Ignore the requested language and always fetch English.
         $lang = DB::table('rosary_languages')
-            ->where('lang_code', $code ?: 'en')
+            ->where('lang_code', 'en')
             ->first();
-
-        if (!$lang) {
-            $lang = DB::table('rosary_languages')->where('lang_code', 'en')->first();
-        }
 
         return $lang;
     }
-
     private function response($resArr, $extra = [])
     {
         if (empty($resArr)) {
