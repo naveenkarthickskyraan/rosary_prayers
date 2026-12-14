@@ -26,11 +26,13 @@ class RosaryLanguageController extends Controller
         $request->validate([
             'lang_name' => 'required|string|max:100',
             'lang_code' => 'required|string|max:10|unique:rosary_languages,lang_code',
+            'status'    => 'required|in:0,1',
         ]);
 
         RosaryLanguage::create([
             'lang_name' => $request->lang_name,
             'lang_code' => strtolower(trim($request->lang_code)),
+            'status'    => (int) $request->status,
         ]);
 
         return redirect('admin/rosary-languages')->with('success', 'Language added successfully');
@@ -50,11 +52,13 @@ class RosaryLanguageController extends Controller
         $request->validate([
             'lang_name' => 'required|string|max:100',
             'lang_code' => 'required|string|max:10|unique:rosary_languages,lang_code,' . $language->id,
+            'status'    => 'required|in:0,1',
         ]);
 
         $language->update([
             'lang_name' => $request->lang_name,
             'lang_code' => strtolower(trim($request->lang_code)),
+            'status'    => (int) $request->status,
         ]);
 
         return redirect('admin/rosary-languages')->with('success', 'Language updated successfully');

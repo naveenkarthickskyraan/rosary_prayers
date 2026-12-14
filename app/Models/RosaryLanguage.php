@@ -8,5 +8,5 @@ class RosaryLanguage extends Model
 {
     protected $table = 'rosary_languages';
 
-    protected $fillable = ['lang_name', 'lang_code'];
+    protected $fillable = ['lang_name', 'lang_code','status'];
 }

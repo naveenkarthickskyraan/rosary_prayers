@@ -28,6 +28,7 @@
                             <th>ID</th>
                             <th>Language Name</th>
                             <th>Language Code</th>
+                            <th>Status</th>
                             <th class="no-sort" width="160">Action</th>
                         </tr>
                     </thead>
@@ -37,6 +38,11 @@
                                 <td>{{ $l->id }}</td>
                                 <td>{{ $l->lang_name }}</td>
                                 <td>{{ $l->lang_code }}</td>
+                                <td>
+                                    <span class="badge {{ $l->status ? 'bg-success' : 'bg-danger' }}">
+                                        {{ $l->status ? 'Active' : 'Deactive' }}
+                                    </span>
+                                </td>                
                                 <td>
                                     <a href="{{ url('admin/rosary-languages/'.$l->id.'/edit') }}" class="btn btn-sm btn-info">Edit</a>
                                     <a href="{{ url('admin/rosary-languages/'.$l->id.'/delete') }}" class="btn btn-sm btn-danger"
