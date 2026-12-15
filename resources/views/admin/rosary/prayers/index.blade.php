@@ -55,6 +55,7 @@
                             <th>Title</th>
                             <th>Category</th>
                             <th>Sub Category</th>
+                            <th>Updated at</th>
                             {{-- <th>Sort</th> --}}
                             <th class="no-sort" width="160">Action</th>
                         </tr>
@@ -72,6 +73,7 @@
                                 <td>{{ $p->title }}<br><small class="text-muted">{{ $p->subtitle }}</small></td>
                                 <td>{{ $p->category->name ?? '-' }}</td>
                                 <td>{{ $p->subCategory->name ?? '-' }}</td>
+                                <td>{{ $p->updated_at ?? '-' }}</td>
                                 {{-- <td>{{ $p->sort_order }}</td> --}}
                                 <td>
                                     <a href="{{ url('admin/rosary-prayers/'.$p->id.'/edit') }}" class="btn btn-sm btn-info">Edit</a>

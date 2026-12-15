@@ -90,7 +90,7 @@ class RosaryPrayerAdminController extends Controller
             'sort_order'      => $request->sort_order ?? 0,
         ]);
 
-        return redirect($this->listUrl($request))->with('success', 'Prayer added successfully');
+        return redirect('/admin/rosary-prayers')->with('success', 'Prayer added successfully');
     }
 
     // Edit form
@@ -132,7 +132,7 @@ class RosaryPrayerAdminController extends Controller
 
         $prayer->update($data);
 
-        return redirect($this->listUrl($request))->with('success', 'Prayer updated successfully');
+      return redirect('/admin/rosary-prayers')->with('success', 'Prayer updated successfully');
     }
 
     // Delete
