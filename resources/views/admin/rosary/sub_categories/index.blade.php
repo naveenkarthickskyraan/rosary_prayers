@@ -34,7 +34,7 @@
                     <thead style="background:#162133; color:#fff;">
                         <tr>
                             <th>ID</th>
-                            {{-- <th class="no-sort">Image</th> --}}
+                            <th class="no-sort">Image</th>
                             <th>Name</th>
                             <th>Category</th>
                             <th>Language</th>
@@ -47,11 +47,11 @@
                         @foreach($subCategories as $s)
                             <tr>
                                 <td>{{ $s->id }}</td>
-                                {{-- <td>
+                                <td>
                                     @if($s->image_url)
                                         <img src="{{ $s->image_url }}" width="70" height="40" style="object-fit:cover;border-radius:4px;">
                                     @endif
-                                </td> --}}
+                                </td>
                                 <td>{{ $s->name }}<br><small class="text-muted">{{ $s->subtitle }}</small></td>
                                 <td>{{ $s->category->name ?? '-' }}</td>
                                 <td>{{ $s->language->lang_name }}</td>
