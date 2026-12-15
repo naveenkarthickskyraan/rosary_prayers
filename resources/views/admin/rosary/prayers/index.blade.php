@@ -73,7 +73,7 @@
                                 <td>{{ $p->title }}<br><small class="text-muted">{{ $p->subtitle }}</small></td>
                                 <td>{{ $p->category->name ?? '-' }}</td>
                                 <td>{{ $p->subCategory->name ?? '-' }}</td>
-                                <td>{{ $p->updated_at ?? '-' }}</td>
+                                <td>{{ $p->updated_at?->format('Y-m-d') }}</td>                                
                                 {{-- <td>{{ $p->sort_order }}</td> --}}
                                 <td>
                                     <a href="{{ url('admin/rosary-prayers/'.$p->id.'/edit') }}" class="btn btn-sm btn-info">Edit</a>

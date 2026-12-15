@@ -26,6 +26,7 @@
                             <th class="no-sort">Icon</th>
                             <th>Name</th>
                             <th>Language</th>
+                            <th>Updated at</th>
                             {{-- <th>Prayers</th> --}}
                             <th class="no-sort" width="300">Action</th>
                         </tr>
@@ -41,6 +42,7 @@
                                 </td>
                                 <td>{{ $c->name }}<br><small class="text-muted">{{ $c->subtitle }}</small></td>
                                 <td>{{ $c->language->lang_name }}</td>
+                                <td>{{ $c->updated_at?->format('Y-m-d') }}</td>
                                 {{-- <td>{{ $c->prayers_count }}</td> --}}
                                 {{-- <td>{{ $c->sort_order }}</td> --}}
                                 <td>

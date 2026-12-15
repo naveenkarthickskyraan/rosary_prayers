@@ -38,6 +38,7 @@
                             <th>Name</th>
                             <th>Category</th>
                             <th>Language</th>
+                            <th>Updated at</th>
                             {{-- <th>Sort</th> --}}
                             <th class="no-sort" width="240">Action</th>
                         </tr>
@@ -54,6 +55,7 @@
                                 <td>{{ $s->name }}<br><small class="text-muted">{{ $s->subtitle }}</small></td>
                                 <td>{{ $s->category->name ?? '-' }}</td>
                                 <td>{{ $s->language->lang_name }}</td>
+                                <td>{{ $s->updated_at?->format('Y-m-d') }}</td>
                                 {{-- <td>{{ $s->sort_order }}</td> --}}
                                 <td>
                                     {{-- <a href="{{ url('admin/rosary-prayers?category_id='.$s->category_id.'&sub_category_id='.$s->id) }}" class="btn btn-sm btn-secondary">Prayers</a> --}}
